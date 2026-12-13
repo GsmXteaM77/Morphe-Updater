@@ -591,6 +591,9 @@ APK_SOURCES = [
     ("SamuelAdmand/Morphe-automated-builds", "Gboard, Instagram, Reddit, dll"),
     ("peternmuller/revanced-morphe-builder", "YouTube & YT Music APK + modul"),
     ("nullcpy/rvb", "TikTok & lainnya"),
+    ("MANCrimSon/YouTube-ReVanced-Extended", "YouTube & YT Music Morphe/RVX"),
+    ("monsivamon/morpheapp-apk", "YouTube & YT Music Morphe"),
+    ("j-hc/revanced-magisk-module", "APK & modul ReVanced/Morphe"),
 ]
 
 
