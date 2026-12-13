@@ -663,7 +663,7 @@ def main():
                 console.print(Align.center(f"[dim]{L['skip']}[/dim]"))
                 console.print(Align.center("[dim]💝 Type 'donate'[/dim]"))
                 
-                user_input = Prompt.ask(f"[bold {T['p']}]»[/] Token (opsional; ketik skip untuk publik)", password=True).strip()
+                user_input = Prompt.ask(f"[bold {T['p']}]»[/] Token (opsional; ketik skip untuk publik)", password=False).strip()
                 
                 if not user_input:
                     break  # Enter kosong: refresh banner
