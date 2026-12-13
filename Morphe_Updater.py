@@ -752,7 +752,8 @@ def main():
 
             if not updates:
                 console.print(Panel(f"{mode_indicator}\n\n[bold {T['p']}]✓ {L['up']}[/]", border_style=T['p'], expand=False))
-                user_choice = Prompt.ask(f"\n[bold {T['p']}]»[/] 'x' kembali / 'lang' / 'donate' / 'q'").strip().lower()
+                console.print(f"\n[dim]x = kembali  •  lang = bahasa  •  donate = donasi  •  q = keluar  •  Enter = refresh[/dim]")
+                user_choice = Prompt.ask(f"[bold {T['p']}]»[/] Pilih").strip().lower()
                 if not user_choice:
                     continue  # Enter kosong: refresh banner
                 if user_choice == 'x':
@@ -803,7 +804,8 @@ def main():
             console.print(table)
             console.print(f"\n[bold {T['p']}]» [dim]{L['multi']}[/dim]")
             
-            choice = Prompt.ask(f"\n[bold {T['p']}]»[/] {L['ask_id']} / 'x' kembali").strip().lower()
+            console.print(f"\n[dim]ID = unduh  •  all = semua  •  x = kembali  •  lang = bahasa  •  donate = donasi  •  q = keluar  •  Enter = refresh[/dim]")
+            choice = Prompt.ask(f"[bold {T['p']}]»[/] Pilih").strip().lower()
             if not choice:
                 continue  # Enter kosong: refresh banner
             if choice == 'x':
