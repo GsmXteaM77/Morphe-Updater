@@ -565,7 +565,7 @@ def select_language(cfg, color_step):
             "• Your support keeps this project alive!\n\n"
             f"[bold cyan]💳 Klik[/bold cyan] [bold cyan underline link={DONATION_URL}]SEDEKAH[/bold cyan underline link]\n\n"
             "[dim]✨ Type 'donate' in your browser ✨[/dim]", justify="center")),
-            title="☕ SUPPORT GsmXteaM",
+            title="☕ GSMXTEAM ☕",
             border_style="yellow",
             box=box.ROUNDED
         )
