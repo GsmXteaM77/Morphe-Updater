@@ -586,6 +586,42 @@ def select_language(cfg, color_step):
             save_json(CONFIG_FILE, cfg)
             return LANG_DATA[choice]["data"], color_step
 
+APK_SOURCES = [
+    ("SamuelAdmand/Morphe-automated-builds", "Gboard, Instagram, Reddit, dll"),
+    ("peternmuller/revanced-morphe-builder", "YouTube & YT Music APK + modul"),
+    ("nullcpy/rvb", "TikTok & lainnya"),
+]
+
+
+def select_repo(cfg, L, color_step):
+    while True:
+        T = get_theme()
+        os.system('clear')
+        print_animated_banner(L, cfg.get("repo", ""), T, color_step)
+        color_step += 1
+        table = Table(title="📦 PILIH SUMBER APK", title_justify="center",
+                      box=box.ROUNDED, border_style=T['p'],
+                      header_style=f"bold {T['a']}", padding=(0, 2))
+        table.add_column("No", justify="center", style=T['a'], width=6)
+        table.add_column("Repository", style=T['s'])
+        table.add_column("Isi", style="dim")
+        for i, (repo, desc) in enumerate(APK_SOURCES, 1):
+            mark = " ✓" if cfg.get("repo") == repo else ""
+            table.add_row(str(i), repo + mark, desc)
+        console.print(Align.center(table))
+        choice = Prompt.ask(
+            f"\n[bold {T['p']}]➜[/] Pilih sumber [bold {T['p']}]1-{len(APK_SOURCES)}[/] (Enter = refresh)",
+            show_default=False).strip().lower()
+        if not choice:
+            continue
+        if choice == 'q':
+            return None, color_step
+        if choice.isdigit() and 1 <= int(choice) <= len(APK_SOURCES):
+            cfg["repo"] = APK_SOURCES[int(choice) - 1][0]
+            save_json(CONFIG_FILE, cfg)
+            return cfg["repo"], color_step
+
+
 def main():
     color_step = 0
     while True:
@@ -593,11 +629,8 @@ def main():
         os.system('clear')
         cfg = load_json(CONFIG_FILE, {"repo": "SamuelAdmand/Morphe-automated-builds", "github_token": "", "lang_choice": None})
 
-        # Force the intended GitHub repository so an older config.json
-        # cannot keep pointing at a stale or incorrect repository.
-        target_repo = "SamuelAdmand/Morphe-automated-builds"
-        if cfg.get("repo") != target_repo:
-            cfg["repo"] = target_repo
+        if cfg.get("repo") not in [r for r, _ in APK_SOURCES]:
+            cfg["repo"] = APK_SOURCES[0][0]
             save_json(CONFIG_FILE, cfg)
         
         if cfg.get("lang_choice") not in LANG_DATA or cfg.get("lang_choice") is None: 
@@ -605,7 +638,9 @@ def main():
         else: 
             L = LANG_DATA[cfg["lang_choice"]]["data"]
 
-        full_repo = cfg.get("repo", "SamuelAdmand/Morphe-automated-builds")
+        full_repo, color_step = select_repo(cfg, L, color_step)
+        if not full_repo:
+            return
         rel, token = None, ""
         mode_indicator = ""
 
@@ -712,7 +747,7 @@ def main():
             color_step += 1
             cache = load_json(CACHE_FILE, {})
             assets = [a for a in rel.get("assets", []) if a["name"].lower().endswith(".apk")]
-            updates = [a for a in assets if cache.get(a["name"], {}).get("updated_at") != a["updated_at"]]
+            updates = [a for a in assets if cache.get(f"{full_repo}/{a['name']}", cache.get(a["name"], {})).get("updated_at") != a["updated_at"]]
 
             if not updates:
                 console.print(Panel(f"{mode_indicator}\n\n[bold {T['p']}]✓ {L['up']}[/]", border_style=T['p'], expand=False))
@@ -815,7 +850,7 @@ def main():
                         console.print(f"[red]✗ SHA256 tidak cocok: {a['name']}[/red]")
                         target.unlink()
                         continue
-                    cache[a["name"]] = {"updated_at": a["updated_at"], "hash": h}
+                    cache[f"{full_repo}/{a['name']}"] = {"updated_at": a["updated_at"], "hash": h}
                     save_json(CACHE_FILE, cache)
                     console.print(f"[green]✓ {a['name']} (cached)[/green]")
                     continue
@@ -830,7 +865,7 @@ def main():
                             console.print(f"[red]✗ SHA256 tidak cocok: {a['name']}[/red]")
                             target.unlink()
                             continue
-                        cache[a["name"]] = {"updated_at": a["updated_at"], "hash": h}
+                        cache[f"{full_repo}/{a['name']}"] = {"updated_at": a["updated_at"], "hash": h}
                         save_json(CACHE_FILE, cache)
                         console.print(f"[green]✓ {a['name']}[/green]")
                     else:

@@ -1,7 +1,10 @@
 # MORPHE UPDATER
 
-Script Termux untuk mengunduh APK Morphe terbaru dari GitHub release
-`SamuelAdmand/Morphe-automated-builds`.
+Script Termux untuk mengunduh APK Morphe terbaru dari beberapa sumber GitHub release:
+
+- `SamuelAdmand/Morphe-automated-builds` — Gboard, Instagram, Reddit, dll
+- `peternmuller/revanced-morphe-builder` — YouTube & YT Music APK + modul
+- `nullcpy/rvb` — TikTok & lainnya
 
 ## Fitur
 - Cek update otomatis dari GitHub API, cache lokal supaya tidak unduh ulang
