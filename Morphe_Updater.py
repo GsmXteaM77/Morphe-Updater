@@ -879,11 +879,8 @@ def main():
 
             console.print(f"\n[bold {T['p']}]✓ {L['done']}[/]\n[dim]{L['loc_info']}[/] {dl_folder.absolute()}\n")
             
-            more = Prompt.ask(f"[bold {T['p']}]{L['more']}[/] (y/n, Enter=refresh)", show_default=False).strip().lower()
-            if not more:
-                continue  # Enter kosong: refresh banner
-            if more != 'y':
-                return
+            Prompt.ask(f"[bold {T['p']}]»[/] Enter untuk kembali ke pilihan sumber APK", show_default=False)
+            break  # selesai tindakan: kembali ke menu multi-repo
 
 if __name__ == "__main__":
     try: 
