@@ -799,8 +799,17 @@ def main():
             table.add_column("Date", justify="center", style=T['p'], width=11)
             table.add_column("Size", justify="right", style=T['s'], width=9)
 
+            updates = ([a for a in updates if a['name'].lower().endswith('.apk')]
+                       + [a for a in updates if a['name'].lower().endswith('.zip')])
+            shown_apk = shown_zip = False
             for i, a in enumerate(updates, 1):
                 size_mb = a['size']/1024/1024
+                if a['name'].lower().endswith('.apk') and not shown_apk:
+                    table.add_row("", "[bold green]— APK —[/bold green]", "", "")
+                    shown_apk = True
+                if a['name'].lower().endswith('.zip') and not shown_zip:
+                    table.add_row("", "[bold cyan]— MODUL ZIP —[/bold cyan]", "", "")
+                    shown_zip = True
                 table.add_row(str(i), a['name'], a['updated_at'][:10], f"{size_mb:.1f} MB")
             
             console.print(f"\n[bold {T['p']}]{L['status']}:[/] {mode_indicator}")
