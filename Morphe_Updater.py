@@ -663,10 +663,9 @@ def main():
             
             if not saved_token:
                 console.print(Panel(L["tutor"], title=f" {L['t_head']} ", border_style=T['p'], title_align="center"))
-                console.print(Align.center(f"[dim]{L['skip']}[/dim]"))
-                console.print(Align.center("[dim]💝 Type 'donate'[/dim]"))
+                console.print(Align.center("[dim]skip = publik  •  lang = bahasa  •  💝 donate  •  q = keluar[/dim]"))
                 
-                user_input = Prompt.ask(f"[bold {T['p']}]»[/] Token (opsional; ketik skip untuk publik)", password=False).strip()
+                user_input = Prompt.ask(f"[bold {T['p']}]»[/] Token / skip", password=False).strip()
                 
                 if not user_input:
                     break  # Enter kosong: refresh banner
