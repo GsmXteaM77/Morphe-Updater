@@ -752,10 +752,12 @@ def main():
 
             if not updates:
                 console.print(Panel(f"{mode_indicator}\n\n[bold {T['p']}]✓ {L['up']}[/]", border_style=T['p'], expand=False))
-                user_choice = Prompt.ask(f"\n[bold {T['p']}]»[/] 'lang' / 'donate' / 'q'").strip().lower()
+                user_choice = Prompt.ask(f"\n[bold {T['p']}]»[/] 'x' kembali / 'lang' / 'donate' / 'q'").strip().lower()
                 if not user_choice:
                     continue  # Enter kosong: refresh banner
-                if user_choice == 'lang':
+                if user_choice == 'x':
+                    break  # X: kembali ke menu multi-repo
+                elif user_choice == 'lang':
                     cfg["lang_choice"] = None
                     save_json(CONFIG_FILE, cfg)
                     break
@@ -801,10 +803,12 @@ def main():
             console.print(table)
             console.print(f"\n[bold {T['p']}]» [dim]{L['multi']}[/dim]")
             
-            choice = Prompt.ask(f"\n[bold {T['p']}]»[/] {L['ask_id']}").strip().lower()
+            choice = Prompt.ask(f"\n[bold {T['p']}]»[/] {L['ask_id']} / 'x' kembali").strip().lower()
             if not choice:
                 continue  # Enter kosong: refresh banner
-            if choice == 'q': 
+            if choice == 'x':
+                break  # X: kembali ke menu multi-repo
+            if choice == 'q':
                 return
             if choice == 'lang':
                 cfg["lang_choice"] = None
