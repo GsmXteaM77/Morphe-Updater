@@ -441,7 +441,7 @@ def fetch_release_info(repo, token=None):
             for asset in release.get("assets", []) or []:
                 asset_name = str(asset.get("name") or "").strip()
                 url = str(asset.get("browser_download_url") or "").strip()
-                if asset_name.lower().endswith(".apk") and url:
+                if asset_name.lower().endswith((".apk", ".zip")) and url:
                     try:
                         size = int(asset.get("size") or 0)
                     except (TypeError, ValueError):
@@ -464,9 +464,9 @@ def fetch_release_info(repo, token=None):
                         label = re.sub(r"<[^>]+>", "", label)
                         label = re.sub(r"\s+", " ", label).strip()
                         filename = href.rsplit("/", 1)[-1]
-                        if filename.lower().endswith(".apk"):
+                        if filename.lower().endswith((".apk", ".zip")):
                             asset_name = filename
-                        elif label.lower().endswith(".apk"):
+                        elif label.lower().endswith((".apk", ".zip")):
                             asset_name = label
                         else:
                             continue
@@ -750,7 +750,7 @@ def main():
             print_animated_banner(L, full_repo.split('/')[0], T, color_step)
             color_step += 1
             cache = load_json(CACHE_FILE, {})
-            assets = [a for a in rel.get("assets", []) if a["name"].lower().endswith(".apk")]
+            assets = [a for a in rel.get("assets", []) if a["name"].lower().endswith((".apk", ".zip"))]
             updates = [a for a in assets if cache.get(f"{full_repo}/{a['name']}", cache.get(a["name"], {})).get("updated_at") != a["updated_at"]]
 
             if not updates:
@@ -795,7 +795,7 @@ def main():
 
             table = Table(box=box.ROUNDED, border_style=T['p'], expand=True)
             table.add_column("ID", justify="center", style=T['a'], width=5)
-            table.add_column("APK Filename", style=T['s'], no_wrap=False)
+            table.add_column("File (APK / Modul ZIP)", style=T['s'], no_wrap=False)
             table.add_column("Date", justify="center", style=T['p'], width=11)
             table.add_column("Size", justify="right", style=T['s'], width=9)
 
