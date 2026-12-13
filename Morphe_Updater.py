@@ -559,11 +559,12 @@ def select_language(cfg, color_step):
         console.print(Align.center(info_panel))
         
         donate_panel = Panel(
+            Align.center(Text.from_markup(
             "[bold yellow]💝 SUPPORT THE MODDER 💝[/bold yellow]\n\n"
             "• Buy me a coffee or just a little donation\n"
             "• Your support keeps this project alive!\n\n"
             f"[bold cyan]💳 Klik[/bold cyan] [bold cyan underline link={DONATION_URL}]SEDEKAH[/bold cyan underline link]\n\n"
-            "[dim]✨ Type 'donate' in your browser ✨[/dim]",
+            "[dim]✨ Type 'donate' in your browser ✨[/dim]", justify="center")),
             title="☕ SUPPORT GsmXteaM",
             border_style="yellow",
             box=box.ROUNDED
