@@ -27,4 +27,8 @@ python Morphe_Updater.py
 
 APK hasil unduhan tersimpan di folder `Morphe Downloads/`.
 
+## Changelog
+
+Lihat [CHANGELOG.md](CHANGELOG.md) untuk catatan perubahan.
+
 Dibuat oleh **GsmXteaM**.
